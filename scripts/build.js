@@ -1420,24 +1420,28 @@ async function buildPrivate() {
 		for (let i = 0; i < parts.length; i++) {
 			const part = parts[i];
 			const nextPart = parts[i + 1];
-			const afterNext = parts[i + 2];
+			const prevPart = parts[i - 1];
 
 			// Skip this directory if:
-			// 1. Next part is exactly the same (e.g., "nvda-helper/" before "nvda-helper.js")
+			// 1. Next part is exactly the same (e.g., the "nvda-helper/" dir right before the
+			//    "nvda-helper.js" file collapses to a single "NVDA Helper" segment).
 			const isExactMatch =
 				nextPart && part.toLowerCase() === nextPart.toLowerCase();
-			// 2. When the next directory is a prefix of the current directory, and the one after
-			//    extends the next directory (e.g., "jaws/jaws-helper/jaws-helper-popover.js")
-			//    Skip "jaws" since "jaws-helper" already contains it and is extended further.
-			const isPrefixMatch =
+			// 2. The "<screen-reader>-helper" subdirectory is purely organizational and would
+			//    produce a redundant heading. Skip it when it sits right after its bare
+			//    screen-reader dir AND the following segment already carries the
+			//    "<sr>-helper" prefix — e.g. "jaws/jaws-helper/jaws-helper-simple.js" and
+			//    "jaws/jaws-helper/jaws-helper-popover.js" both collapse so every variant
+			//    groups under a single "JAWS" / "NVDA" / "VoiceOver" heading.
+			const isHelperMiddleDir =
+				i > 0 &&
+				prevPart &&
 				nextPart &&
-				afterNext &&
-				nextPart.toLowerCase().startsWith(part.toLowerCase()) &&
-				afterNext
-					.toLowerCase()
-					.startsWith(nextPart.toLowerCase() + '-');
+				part.toLowerCase() === prevPart.toLowerCase() + '-helper' &&
+				(nextPart.toLowerCase() === part.toLowerCase() ||
+					nextPart.toLowerCase().startsWith(part.toLowerCase() + '-'));
 
-			if (isExactMatch || isPrefixMatch) {
+			if (isExactMatch || isHelperMiddleDir) {
 				continue;
 			}
 			normalized.push(part);
@@ -1517,24 +1521,28 @@ async function build() {
 		for (let i = 0; i < parts.length; i++) {
 			const part = parts[i];
 			const nextPart = parts[i + 1];
-			const afterNext = parts[i + 2];
+			const prevPart = parts[i - 1];
 
 			// Skip this directory if:
-			// 1. Next part is exactly the same (e.g., "nvda-helper/" before "nvda-helper.js")
+			// 1. Next part is exactly the same (e.g., the "nvda-helper/" dir right before the
+			//    "nvda-helper.js" file collapses to a single "NVDA Helper" segment).
 			const isExactMatch =
 				nextPart && part.toLowerCase() === nextPart.toLowerCase();
-			// 2. When the next directory is a prefix of the current directory, and the one after
-			//    extends the next directory (e.g., "jaws/jaws-helper/jaws-helper-popover.js")
-			//    Skip "jaws" since "jaws-helper" already contains it and is extended further.
-			const isPrefixMatch =
+			// 2. The "<screen-reader>-helper" subdirectory is purely organizational and would
+			//    produce a redundant heading. Skip it when it sits right after its bare
+			//    screen-reader dir AND the following segment already carries the
+			//    "<sr>-helper" prefix — e.g. "jaws/jaws-helper/jaws-helper-simple.js" and
+			//    "jaws/jaws-helper/jaws-helper-popover.js" both collapse so every variant
+			//    groups under a single "JAWS" / "NVDA" / "VoiceOver" heading.
+			const isHelperMiddleDir =
+				i > 0 &&
+				prevPart &&
 				nextPart &&
-				afterNext &&
-				nextPart.toLowerCase().startsWith(part.toLowerCase()) &&
-				afterNext
-					.toLowerCase()
-					.startsWith(nextPart.toLowerCase() + '-');
+				part.toLowerCase() === prevPart.toLowerCase() + '-helper' &&
+				(nextPart.toLowerCase() === part.toLowerCase() ||
+					nextPart.toLowerCase().startsWith(part.toLowerCase() + '-'));
 
-			if (isExactMatch || isPrefixMatch) {
+			if (isExactMatch || isHelperMiddleDir) {
 				continue;
 			}
 			normalized.push(part);
