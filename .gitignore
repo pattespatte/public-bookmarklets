@@ -35,3 +35,4 @@ yarn-error.log*
 # Local settings and temp files
 .claude/
 .playwright-mcp/
+AGENTS-local.md
