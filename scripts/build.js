@@ -1439,7 +1439,9 @@ async function buildPrivate() {
 				nextPart &&
 				part.toLowerCase() === prevPart.toLowerCase() + '-helper' &&
 				(nextPart.toLowerCase() === part.toLowerCase() ||
-					nextPart.toLowerCase().startsWith(part.toLowerCase() + '-'));
+					nextPart
+						.toLowerCase()
+						.startsWith(part.toLowerCase() + '-'));
 
 			if (isExactMatch || isHelperMiddleDir) {
 				continue;
@@ -1540,7 +1542,9 @@ async function build() {
 				nextPart &&
 				part.toLowerCase() === prevPart.toLowerCase() + '-helper' &&
 				(nextPart.toLowerCase() === part.toLowerCase() ||
-					nextPart.toLowerCase().startsWith(part.toLowerCase() + '-'));
+					nextPart
+						.toLowerCase()
+						.startsWith(part.toLowerCase() + '-'));
 
 			if (isExactMatch || isHelperMiddleDir) {
 				continue;

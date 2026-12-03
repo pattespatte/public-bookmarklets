@@ -79,9 +79,9 @@
 		})(),
 			(function () {
 				let f = document.createElement('style');
-				(f.textContent =
+				((f.textContent =
 					'.accessible-name-missing {outline:2px dashed red !important;}'),
-					document.head.appendChild(f);
+					document.head.appendChild(f));
 			})(),
 			(p = function (a) {
 				let b = '';
@@ -104,11 +104,16 @@
 					if (c) return c;
 				}
 				if (/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) {
-					if (a.hasAttribute('title') && (b = a.getAttribute('title').trim()))
+					if (
+						a.hasAttribute('title') &&
+						(b = a.getAttribute('title').trim())
+					)
 						return b;
 					if (
 						a.id &&
-						(b = document.querySelector('label[for="' + CSS.escape(a.id) + '"]')) &&
+						(b = document.querySelector(
+							'label[for="' + CSS.escape(a.id) + '"]'
+						)) &&
 						(b = b.textContent.trim())
 					)
 						return b;
@@ -120,13 +125,12 @@
 				if ('SUMMARY' === a.tagName)
 					return (b = a.textContent.trim()) ? b : 'summary';
 				if (
-					(b = Array.from(
-						a.querySelectorAll('img[alt],[role="img"]')
-					)
-						.map((b) =>
-							b.getAttribute('alt') ||
-							b.getAttribute('aria-label') ||
-							''
+					(b = Array.from(a.querySelectorAll('img[alt],[role="img"]'))
+						.map(
+							(b) =>
+								b.getAttribute('alt') ||
+								b.getAttribute('aria-label') ||
+								''
 						)
 						.join(' ')
 						.trim())
@@ -456,12 +460,12 @@
 					'-1' !== b.getAttribute('tabindex') &&
 					'0' !== b.getAttribute('tabindex') &&
 					((v = p(b)),
-					(v ||
+					v ||
 						((v =
 							'\u26A0\uFE0F No accessible name (' +
 							b.tagName.toLowerCase() +
 							')'),
-						b.classList.add('accessible-name-missing'))),
+						b.classList.add('accessible-name-missing')),
 					e.push([parseInt(b.getAttribute('tabindex')), v, b]));
 			}),
 			e.sort(function (a, b) {
@@ -471,12 +475,12 @@
 				(b.getAttribute('tabindex') &&
 					'0' !== b.getAttribute('tabindex')) ||
 					((v = p(b)),
-					(v ||
+					v ||
 						((v =
 							'\u26A0\uFE0F No accessible name (' +
 							b.tagName.toLowerCase() +
 							')'),
-						b.classList.add('accessible-name-missing'))),
+						b.classList.add('accessible-name-missing')),
 					e.push([Number.POSITIVE_INFINITY, v, b]));
 			}));
 		let q = 1;
