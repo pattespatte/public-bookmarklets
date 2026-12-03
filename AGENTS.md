@@ -15,8 +15,8 @@
 
 ## Layout
 
-- `src/accessibility/` — a11y bookmarklets by subcategory
-- `src/other/` — css, developer, markdown, miscellaneous, validation, visual, workflow
+- `src/accessibility/` — a11y bookmarklets by category folder (analysis, color, content-appearance, forms, images, interaction, language, live-regions, media, reading, screen-readers, structure-and-headings, urls-links, validators, a11y-bookmarklet); folder name = catalog heading
+- `src/other/` — css, developer, markdown, workflow
 - `src/test/` — test pages (e.g. `a11y-nightmare.html`)
 - `src/_private/` — never built; anything that must not ship (unclear licensing, personal tools)
 - `scripts/` — `build.js`, `new.js`, `copy.js`, `add-descriptions.js`

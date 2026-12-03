@@ -80,26 +80,28 @@ An [overview with descriptions](dist/bookmarklets.md) is available.
 
 ### Accessibility
 
-- **A11Y Tools** - Graphics, LibGuide, Reporter, Tabbings
-- **Color & Contrast** - Color contrast checking tools
-- **Focus & Interactive** - Focus management and testing
-- **Screen Readers** - Screen reader helpers (JAWS, NVDA, VoiceOver)
+- **A11Y Bookmarklet** - Graphics, LibGuide, Reporter, Tabbings
+- **Analysis** - General accessibility audits and automated scanners
+- **Color** - Color contrast, palettes, and color vision
+- **Content Appearance** - Zoom, reflow, text spacing, target size, and motion
+- **Forms** - Labels, required fields, fieldsets, and error handling
 - **Images** - Image accessibility testing
-- **Spacing** - Text spacing and target size testing (WCAG)
+- **Interaction** - Keyboard and focus testing
+- **Language** - Page and element language (WCAG 3.1)
+- **Live Regions** - Live region monitoring
+- **Media** - Captions and transcripts
+- **Reading** - Reading order and readability
+- **Screen Readers** - Screen reader helpers (JAWS, NVDA, VoiceOver)
 - **Structure & Headings** - Document structure, headings, landmarks, and ARIA roles
-- **Syntax Check** - HTML/CSS validation
-- **Third Party** - External tools
 - **URLs & Links** - Link checking and analysis
-- **WAI-ARIA** - ARIA testing tools
+- **Validators** - HTML, CSS, and ARIA validation
 
 ### Other
 
 - **CSS** - CSS analysis and manipulation
-- **Developer** - Performance and script inspection
+- **Developer** - Performance, scripts, and page metadata
 - **Markdown** - Markdown conversion tools
-- **Network** - Network utilities
-- **Validation** - Form and page validation
-- **Visual** - Visual testing aids
+- **Workflow** - Test session helpers
 
 ## Build Pipeline
 
@@ -121,28 +123,27 @@ An [overview with descriptions](dist/bookmarklets.md) is available.
 ```
 public-bookmarklets/
 ├── src/                    # Source files
-│   ├── Accessibility/      # Accessibility bookmarklets
-│   │   ├── A11Y Tools/
-│   │   ├── Color & Contrast/
-│   │   ├── Focus & Interactive/
-│   │   ├── Screen Readers/
-│   │   │   ├── JAWS/
-│   │   │   ├── NVDA/
-│   │   │   └── VoiceOver/
-│   │   ├── Images/
-│   │   ├── Spacing/
-│   │   ├── Structure & Headings/
-│   │   ├── Syntax Check/
-│   │   ├── Third Party/
-│   │   ├── URLs & Links/
-│   │   └── WAI-ARIA/
-│   ├── Other/              # Non-accessibility utilities
-│   │   ├── CSS/
-│   │   ├── Developer/
-│   │   ├── Markdown/
-│   │   ├── Network/
-│   │   ├── Validation/
-│   │   └── Visual/
+│   ├── accessibility/      # Accessibility bookmarklets, one folder per category
+│   │   ├── a11y-bookmarklet/
+│   │   ├── analysis/
+│   │   ├── color/
+│   │   ├── content-appearance/
+│   │   ├── forms/
+│   │   ├── images/
+│   │   ├── interaction/
+│   │   ├── language/
+│   │   ├── live-regions/
+│   │   ├── media/
+│   │   ├── reading/
+│   │   ├── screen-readers/ # JAWS, NVDA, VoiceOver helpers
+│   │   ├── structure-and-headings/
+│   │   ├── urls-links/
+│   │   └── validators/
+│   ├── other/              # Non-accessibility utilities
+│   │   ├── css/
+│   │   ├── developer/
+│   │   ├── markdown/
+│   │   └── workflow/
 │   └── _private/           # Private bookmarklets (not built)
 ├── dist/                   # Built output (mirrors src structure)
 │   ├── accessibility/

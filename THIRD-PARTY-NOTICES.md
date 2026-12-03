@@ -108,7 +108,7 @@ _There are currently no BSD-3-Clause licensed components in the public distribut
 ### WebAIM - WAVE Evaluation Tool
 
 **Files:**
-- `src/accessibility/syntax-check/wave-webaim.js` - WAVE WebAIM
+- `src/accessibility/validators/wave-webaim.js` - WAVE WebAIM
 
 **License:** Proprietary web service
 **Organization:** WebAIM (Web Accessibility In Mind)
